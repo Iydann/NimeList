@@ -178,7 +178,10 @@ class _DetailScreenState extends State<DetailScreen> {
             'Synopsis',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
-          Text(anime.synopsisBody ?? 'No synopsis available.'),
+          Text(anime.synopsisBody ?? 'No synopsis available.',
+              textAlign: TextAlign.left,
+
+          ),
           if (anime.synopsisSource != null)
             Align(
               alignment: Alignment.centerLeft,

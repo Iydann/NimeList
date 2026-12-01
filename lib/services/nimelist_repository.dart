@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -104,6 +105,18 @@ class SupabaseNimeListRepository implements NimeListRepository {
 
   @override
   Future<AppUser?> signInWithGoogle() async {
+    if (kIsWeb) {
+      final launched = await _client.auth.signInWithOAuth(
+        OAuthProvider.google,
+        redirectTo: Uri.base.origin,
+        queryParams: const {'prompt': 'select_account'},
+      );
+      if (!launched) {
+        throw Exception('Unable to open Google sign-in page.');
+      }
+      return null;
+    }
+
     if (!SupabaseConfig.isGoogleConfigured) {
       throw Exception(
         'Google Web Client ID is not configured in lib/config/supabase_config.dart.',

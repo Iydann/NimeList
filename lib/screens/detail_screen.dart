@@ -166,21 +166,37 @@ class _DetailScreenState extends State<DetailScreen> {
             anime.title,
             style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Score: ${anime.scoreText}'),
-              Text('Status: ${anime.status}'),
-              if (anime.genre != null) Text('Genre: ${anime.genre}'),
-            ],
+          Container(
+            width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.cyan.shade100,
+                borderRadius: BorderRadius.circular(12),
+              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Score: ${anime.scoreText}'),
+                Text('Status: ${anime.status}'),
+                if (anime.genre != null) Text('Genre: ${anime.genre}'),
+              ],
+            ),
           ),
           const Text(
             'Synopsis',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
-          Text(anime.synopsisBody ?? 'No synopsis available.',
+          Container(
+            width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.cyan.shade100,
+                borderRadius: BorderRadius.circular(12),
+              ),
+            child: Text(
+              anime.synopsisBody ?? 'No synopsis available.',
               textAlign: TextAlign.left,
-
+            ),
           ),
           if (anime.synopsisSource != null)
             Align(
